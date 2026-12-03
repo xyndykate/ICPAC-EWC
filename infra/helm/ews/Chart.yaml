@@ -1,0 +1,6 @@
+apiVersion: v2
+name: ews
+description: Flood and impact-based early warning slice (API + daily pipeline CronJob)
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

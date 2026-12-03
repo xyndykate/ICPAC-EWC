@@ -1,0 +1,50 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: pytest -q
+      - name: Run pipeline and validate the STAC output against the spec schemas
+        run: |
+          python -m pipelines.flow --data-dir /tmp/sample --out-dir /tmp/out
+          stac-validator validate /tmp/out/stac/collection.json
+          stac-validator validate /tmp/out/stac/item.json
+
+  manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: helm lint infra/helm/ews
+      - name: Validate rendered Kubernetes manifests
+        run: |
+          curl -sSL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz | tar xz kubeconform
+          helm template ews infra/helm/ews | ./kubeconform -strict -summary
+          ./kubeconform -strict -ignore-missing-schemas -summary infra/argocd/application.yaml
+      - uses: hashicorp/setup-terraform@v3
+      - name: Terraform fmt and validate
+        working-directory: infra/terraform
+        run: |
+          terraform fmt -check -recursive
+          terraform init -backend=false
+          terraform validate
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t ews:ci .
+      - name: Smoke test as the non-root runtime user
+        run: docker run --rm ews:ci python -m pipelines.flow --data-dir /tmp/d --out-dir /tmp/o

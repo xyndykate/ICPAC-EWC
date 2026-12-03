@@ -1,0 +1,27 @@
+image:
+  repository: ghcr.io/example/icpac-ews-demo
+  tag: "0.1.0"          # bumped by a CI PR; Argo CD syncs it
+  pullPolicy: IfNotPresent
+
+replicaCount: 2
+
+service:
+  port: 80
+
+# Cron runs after the upstream forecast is normally available; Forbid prevents overlapping runs.
+schedule: "30 4 * * *"
+
+resources:
+  requests: {cpu: 100m, memory: 128Mi}
+  limits: {cpu: 500m, memory: 256Mi}
+
+pipelineResources:
+  requests: {cpu: 250m, memory: 512Mi}
+  limits: {cpu: "1", memory: 1Gi}
+
+# Demo shares products through a volume. Production publishes to object storage/PostGIS,
+# which makes the API stateless and removes this PVC.
+persistence:
+  size: 1Gi
+  accessMode: ReadWriteMany
+  storageClass: ""

@@ -1,0 +1,26 @@
+# Staging tracks main automatically. Production uses the same chart with a pinned image tag
+# and manual sync, so a release is a reviewed Git change plus an explicit approval.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: icpac-ews-demo
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/<your-org>/icpac-ews-demo.git
+    targetRevision: main
+    path: infra/helm/ews
+    helm:
+      valueFiles: [values.yaml]
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ews
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions: [CreateNamespace=true]
+    retry:
+      limit: 3
+      backoff: {duration: 30s, factor: 2, maxDuration: 5m}
