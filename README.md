@@ -42,7 +42,7 @@ flowchart LR
 ## Layout
 
 | Path | Purpose |
-|---|---|
+| --- | --- |
 | `pipelines/` | synthetic feed, QC contract, Prefect-compatible flow, STAC builders, read-only API |
 | `ml_risk/` | quantile-mapping bias correction, alert rules, Bayesian impact, verification, bulletin guard |
 | `infra/helm`, `infra/argocd` | Deployment (probes, limits, non-root), CronJob, Argo CD Application |
@@ -61,7 +61,7 @@ flowchart LR
 ## What is simulated vs. production
 
 | Here | Production |
-|---|---|
+| --- | --- |
 | Synthetic gauges, districts, thresholds | Calibrated model output and return periods supplied by hydrologists/partners (GeoFSM, HYPE, MIKE Hydro, GloFAS) |
 | CSV + NPZ feed | NWP/model delivery via object storage, with checksums and arrival SLAs |
 | GeoJSON + SQLite files | COG/Zarr (VirtualiZarr) on object storage, PostGIS/TimescaleDB hypertables, pgstac via eoAPI, TiTiler/tipg |

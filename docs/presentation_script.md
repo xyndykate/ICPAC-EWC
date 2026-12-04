@@ -35,7 +35,7 @@ the README, `docs/architecture.md` Mermaid diagram open, a second terminal ready
 **Show / run:**
 
 | Time | Action | Say |
-|---|---|---|
+| --- | --- | --- |
 | 4:00 | `python -m pipelines.flow` | "One command, 0.3s. Alerts: one NONE, one WATCH, one WARNING." |
 | 4:30 | open `pipelines/schema.py` | "Every defect class is explicit and reported together." |
 | 4:50 | open `ml_risk/postprocess.py` | "Note the extrapolation: floods exceed the training range, so clamping would cap the peak." |

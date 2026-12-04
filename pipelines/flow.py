@@ -18,7 +18,7 @@ from pipelines import schema, stac, synth
 from pipelines.reference import DISTRICTS, STATIONS
 
 try:
-    from prefect import flow, task
+    from prefect import flow, task  # type: ignore[reportMissingImports]
 except ImportError:  # keeps the demo runnable without Prefect
     def _passthrough(*args, **kwargs):
         if len(args) == 1 and callable(args[0]) and not kwargs:

@@ -27,7 +27,7 @@
 ## Boundary of responsibility
 
 | Hydrologists / partners own | This role owns |
-|---|---|
+| --- | --- |
 | Model structure, calibration, return-period thresholds | Running the models reliably on schedule, containerized and reproducible |
 | Choice of bias-correction approach, scientific validity of skill | Implementing it as tested code, with verification gates and metrics |
 | Impact definitions, vulnerability and exposure data | Data contracts, QC, versioned schemas, lineage in STAC |
@@ -40,7 +40,7 @@ that reaches a forecaster is fresh, validated, traceable and never silently wron
 ## Failure modes designed for
 
 | Failure | Behaviour |
-|---|---|
+| --- | --- |
 | Late or malformed upstream feed | QC fails, last good product served, `ews_last_run_failed=1`, `ews_data_age_seconds` grows and alerts |
 | Model without skill after a change | Release gate blocks publish |
 | Pipeline crash mid-publish | Atomic file replace; STAC item and run report written last |
